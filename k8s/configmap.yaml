@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: absences-config
+  namespace: absences
+data:
+  DB_HOST: "postgres"
+  DB_PORT: "5432"
+  DB_NAME: "absences_db"
+  DB_USER: "absences_user"
+  PORT: "3000"
+  MAX_ABSENCES: "3"
