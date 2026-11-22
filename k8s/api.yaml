@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: api
-          image: ghcr.io/mouaddine/gestion-absences-notes-api:sha-477c931
+          image: ghcr.io/mouaddine/gestion-absences-notes-api:sha-4cc88f0
           ports:
             - containerPort: 3000
           envFrom:
