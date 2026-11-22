@@ -45,3 +45,25 @@ function ajouterLigne(corps, valeurs) {
   }
   corps.appendChild(tr);
 }
+
+async function telecharger(chemin, nomFichier) {
+  const token = sessionStorage.getItem('token');
+  const reponse = await fetch('/api' + chemin, {
+    headers: { Authorization: 'Bearer ' + token },
+  });
+  if (!reponse.ok) {
+    if (reponse.status === 401) deconnexion();
+    let message = 'Erreur ' + reponse.status;
+    try { message = (await reponse.json()).message || message; } catch (e) { /* pas de JSON */ }
+    throw new Error(message);
+  }
+  const blob = await reponse.blob();
+  const url = URL.createObjectURL(blob);
+  const lien = document.createElement('a');
+  lien.href = url;
+  lien.download = nomFichier;
+  document.body.appendChild(lien);
+  lien.click();
+  lien.remove();
+  URL.revokeObjectURL(url);
+}

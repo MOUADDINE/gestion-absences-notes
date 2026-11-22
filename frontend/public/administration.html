@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administration - Absences et notes</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="barre">
+    <strong id="nom"></strong>
+    <button id="btn-deconnexion" type="button">Se déconnecter</button>
+  </header>
+  <main class="contenu">
+    <h1>Administration</h1>
+    <p id="message" role="alert"></p>
+
+    <section class="formulaire">
+      <h2>Exporter les données (CSV)</h2>
+      <p>Les fichiers s'ouvrent directement dans Excel.</p>
+      <button id="btn-absences" type="button">Exporter les absences</button>
+      <button id="btn-notes" type="button">Exporter les notes</button>
+    </section>
+  </main>
+  <script src="/js/common.js"></script>
+  <script src="/js/administration.js"></script>
+</body>
+</html>
