@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connexion - Absences et notes</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="centre">
+  <main class="carte">
+    <h1>Gestion des absences et des notes</h1>
+    <form id="form-login">
+      <label for="email">Email</label>
+      <input id="email" type="email" required autocomplete="username">
+      <label for="mot-de-passe">Mot de passe</label>
+      <input id="mot-de-passe" type="password" required autocomplete="current-password">
+      <button type="submit">Se connecter</button>
+      <p id="erreur" class="erreur" role="alert"></p>
+    </form>
+  </main>
+  <script src="/js/common.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

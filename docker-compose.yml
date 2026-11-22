@@ -30,6 +30,13 @@ services:
     depends_on:
       db:
         condition: service_healthy
+        
+  web:
+    build: ./frontend
+    ports:
+      - "8081:80"
+    depends_on:
+      - api      
 
 volumes:
   db_data:
