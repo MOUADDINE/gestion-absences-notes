@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Espace enseignant - Absences et notes</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="barre">
+    <strong id="nom"></strong>
+    <button id="btn-deconnexion" type="button">Se déconnecter</button>
+  </header>
+  <main class="contenu">
+    <h1>Espace enseignant</h1>
+    <p id="message" role="alert"></p>
+
+    <section class="formulaire">
+      <h2>Saisir une absence</h2>
+      <form id="form-absence">
+        <label for="abs-etudiant">Étudiant</label>
+        <select id="abs-etudiant" required></select>
+        <label for="abs-matiere">Matière</label>
+        <select id="abs-matiere" required></select>
+        <label for="abs-date">Date</label>
+        <input id="abs-date" type="date" required>
+        <label class="case"><input id="abs-justifiee" type="checkbox"> Absence justifiée</label>
+        <button type="submit">Enregistrer l'absence</button>
+      </form>
+    </section>
+
+    <section class="formulaire">
+      <h2>Saisir une note</h2>
+      <form id="form-note">
+        <label for="note-etudiant">Étudiant</label>
+        <select id="note-etudiant" required></select>
+        <label for="note-matiere">Matière</label>
+        <select id="note-matiere" required></select>
+        <label for="note-valeur">Note (0 à 20)</label>
+        <input id="note-valeur" type="number" min="0" max="20" step="0.25" required>
+        <button type="submit">Enregistrer la note</button>
+      </form>
+    </section>
+
+    <h2>Absences</h2>
+    <table>
+      <thead><tr><th>Date</th><th>Étudiant</th><th>Matière</th><th>Justifiée</th><th>Action</th></tr></thead>
+      <tbody id="liste-absences"></tbody>
+    </table>
+
+    <h2>Notes</h2>
+    <table>
+      <thead><tr><th>Date</th><th>Étudiant</th><th>Matière</th><th>Note /20</th><th>Action</th></tr></thead>
+      <tbody id="liste-notes"></tbody>
+    </table>
+  </main>
+  <script src="/js/common.js"></script>
+  <script src="/js/enseignant.js"></script>
+</body>
+</html>
