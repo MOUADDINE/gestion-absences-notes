@@ -51,10 +51,9 @@ metadata:
   name: api
   namespace: absences
 spec:
-  type: NodePort
+  type: ClusterIP
   selector:
     app: api
   ports:
     - port: 3000
       targetPort: 3000
-      nodePort: 30080
